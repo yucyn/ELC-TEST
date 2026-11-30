@@ -1,0 +1,63 @@
+{
+  "radiance": {
+    "pin": "rad6R0P3 / 84f888ec",
+    "license": "Radiance Software License 2.0",
+    "install": "windows_archive",
+    "url": "https://github.com/LBNL-ETA/Radiance/releases/download/rad6R0P3/Radiance_84f888ec_Windows.zip",
+    "sha256": "765bd4e19a09c9256d798963b0e6fd714628a2d8a6ea811978144c988515f110",
+    "source": "https://github.com/LBNL-ETA/Radiance/releases/tag/rad6R0P3",
+    "test": "test_radiance"
+  },
+  "libredwg": {
+    "pin": "0.15",
+    "license": "GPL-3.0-or-later",
+    "install": "windows_archive",
+    "url": "https://github.com/LibreDWG/libredwg/releases/download/0.15/libredwg-0.15-win64.zip",
+    "sha256": "d1470a554df855d6adc6423e6e6dc564ff1ac64506d552c34816ce6b454e23da",
+    "source": "https://github.com/LibreDWG/libredwg/releases/tag/0.15",
+    "test": "test_libredwg"
+  },
+  "blender": {
+    "pin": "4.5.17 LTS",
+    "license": "GPL-2.0-or-later",
+    "install": "windows_archive",
+    "url": "https://download.blender.org/release/Blender4.5/blender-4.5.17-windows-x64.zip",
+    "sha256": "282b9bfc14065d6341c0d70d83992f80bde09d99e0099bff260c94bbec93803d",
+    "source": "https://www.blender.org/download/lts/4-5/",
+    "test": "test_blender"
+  },
+  "ezdxf": {
+    "pin": "1.4.3", "license": "MIT", "install": "python_lock",
+    "source": "https://pypi.org/project/ezdxf/1.4.3/", "test": "test_ezdxf"
+  },
+  "shapely": {
+    "pin": "2.1.2", "license": "BSD-3-Clause", "install": "python_lock",
+    "source": "https://pypi.org/project/shapely/2.1.2/", "test": "test_shapely"
+  },
+  "numpy": {
+    "pin": "2.3.2", "license": "BSD-3-Clause", "install": "python_lock",
+    "source": "https://pypi.org/project/numpy/2.3.2/", "test": "test_numpy"
+  },
+  "scipy": {
+    "pin": "1.16.3", "license": "BSD-3-Clause", "install": "python_lock",
+    "source": "https://pypi.org/project/scipy/1.16.3/", "test": "test_scipy"
+  },
+  "sympoint": {
+    "pin": "e3205a6982a6eb0f99fde43d9e9b112da22a6af9",
+    "license": "Unconfirmed code and weights. FloorPlanCAD terms apply separately.",
+    "install": "blocked",
+    "source": "https://github.com/nicehuster/SymPoint/tree/e3205a6982a6eb0f99fde43d9e9b112da22a6af9"
+  },
+  "cadtransformer": {
+    "pin": "4cf93756642244e4cea35d99912b2d09b20f7387",
+    "license": "MIT code. Checkpoints and data require separate clearance.",
+    "install": "blocked",
+    "source": "https://github.com/VITA-Group/CADTransformer/tree/4cf93756642244e4cea35d99912b2d09b20f7387"
+  },
+  "cubicasa5k": {
+    "pin": "c34440266665a11f4484eb06cd2e4b7d72ad76c1 / Zenodo 2613548",
+    "license": "CC-BY-NC-4.0; checkpoint rights require separate review",
+    "install": "blocked",
+    "source": "https://github.com/CubiCasa/CubiCasa5k/tree/c34440266665a11f4484eb06cd2e4b7d72ad76c1"
+  }
+}

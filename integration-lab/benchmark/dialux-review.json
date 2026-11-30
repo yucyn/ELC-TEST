@@ -1,0 +1,25 @@
+{
+  "project_sha256": "6a056ca207c22e9ddabe4ce862530abc1c51183c2b6d1c7ec16b7b2eed11af40",
+  "chart_sha256": "ca487dba2967cc446641d9827f8e636b0267ed9be24213fffc5b44da38e5c39f",
+  "engine": "DIALux evo 13.0 x64 / 5.13.0.9626",
+  "layer": "DLX_PBP_EPER_1ID",
+  "coordinate_source": "DXF marker centres in metres, checked against exported 6.4516 x 6.3500 m contour; INSUNITS=1 is inconsistent with export numbers",
+  "surface_height_m": 0.8,
+  "normal": [
+    0,
+    0,
+    1
+  ],
+  "resolution_lux": 1,
+  "labels_lux": {
+    "P11": 26,
+    "P12": 67,
+    "P13": 26,
+    "P21": 64,
+    "P22": 502,
+    "P23": 64,
+    "P31": 26,
+    "P32": 67,
+    "P33": 26
+  }
+}

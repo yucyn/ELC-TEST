@@ -1,0 +1,14 @@
+{
+  "sample.dwg": {
+    "url": "https://raw.githubusercontent.com/LibreDWG/libredwg/0.15/test/test-data/example_2013.dwg",
+    "sha256": "ce80953e4881899cde8c42b97919feb2697259554ca54dc4005b19068a12c18f"
+  },
+  "sample.dxf": {
+    "url": "https://raw.githubusercontent.com/LibreDWG/libredwg/0.15/test/test-data/example_2013.dxf",
+    "sha256": "951f7910d1ea8ccc2d1eae9556c2f3f05a0197e6379fbf13d40f660df95a9ce3"
+  },
+  "examp1.ies": {
+    "url": "https://raw.githubusercontent.com/LBNL-ETA/Radiance/rad6R0P3/src/cv/mgflib/examp1.ies",
+    "sha256": "2c3673448da8257edebeaf72ca6547e684ac7129ec2b0135e01c6347ec7b7205"
+  }
+}

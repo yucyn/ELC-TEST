@@ -1,0 +1,15 @@
+{
+  "cad": {
+    "source": "https://github.com/jscad/sample-files/blob/f6f6485e7286a50c4c304d697be9cc9f7e64beb6/dxf/dxf-parser/floorplan.dxf",
+    "license": "MIT per the pinned repository README, unless specified otherwise; original standalone LICENSE link returns 404",
+    "sha256": "6d761ecb1ab59664425eb1dcc6837a12611536c8e03e3f7855951a76786d159c"
+  },
+  "ies": {
+    "source": "https://www.signify.com/en-za/prof/indoor-luminaires/recessed/philips-coreline-panel-gen6/911401800287_EU/product",
+    "download": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=911401800287&locale=en_AA",
+    "sha256": "7d957b2be42834714567e69d029586c03bc39cfc10768937455170259b2d012c",
+    "manufacturer": "Signify / Philips",
+    "product": "911401800287",
+    "test_id": "LVC2240324"
+  }
+}

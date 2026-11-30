@@ -1,0 +1,451 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ELC Spatial Core scene 1.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "scene_id": {
+      "$ref": "#/$defs/id"
+    },
+    "units": {
+      "type": "object",
+      "properties": {
+        "length": {
+          "const": "m"
+        },
+        "angle": {
+          "const": "deg"
+        },
+        "illuminance": {
+          "const": "lx"
+        }
+      },
+      "required": [
+        "length",
+        "angle",
+        "illuminance"
+      ],
+      "additionalProperties": false
+    },
+    "frame": {
+      "type": "object",
+      "properties": {
+        "convention": {
+          "const": "right_handed_z_up"
+        },
+        "cad_asset_id": {
+          "$ref": "#/$defs/id"
+        },
+        "cad_origin_wcs": {
+          "$ref": "#/$defs/vec3"
+        },
+        "cad_unit_scale_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cad_to_scene_row_major": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "convention",
+        "cad_asset_id",
+        "cad_origin_wcs",
+        "cad_unit_scale_m",
+        "cad_to_scene_row_major",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/review"
+      },
+      "minItems": 1
+    },
+    "spaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "surfaces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/surface"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "surfaces"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/material"
+      },
+      "minItems": 1
+    },
+    "luminaires": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/luminaire"
+      },
+      "minItems": 0
+    },
+    "calculation": {
+      "type": "object",
+      "properties": {
+        "daylight": {
+          "type": "boolean"
+        },
+        "maintenance_factor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "measurement_set_id": {
+          "$ref": "#/$defs/id"
+        },
+        "space_id": {
+          "$ref": "#/$defs/id"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 1
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "required": [
+        "daylight",
+        "maintenance_factor",
+        "measurement_set_id",
+        "space_id",
+        "points",
+        "provenance"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "scene_id",
+    "units",
+    "frame",
+    "assets",
+    "reviews",
+    "spaces",
+    "materials",
+    "luminaires",
+    "calculation"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "media_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rights": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "uri",
+        "sha256",
+        "media_type",
+        "rights",
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "origin": {
+      "type": "object",
+      "properties": {
+        "asset_id": {
+          "$ref": "#/$defs/id"
+        },
+        "selector": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "asset_id",
+        "selector"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "enum": [
+            "source_geometry",
+            "manual_assumption",
+            "reviewed_derived",
+            "ai_candidate"
+          ]
+        },
+        "status": {
+          "enum": [
+            "observed",
+            "accepted_for_benchmark",
+            "pending_review"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/origin"
+          },
+          "minItems": 0
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "method",
+        "status",
+        "sources",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "surface": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "floor",
+            "ceiling",
+            "wall",
+            "opening"
+          ]
+        },
+        "vertices_m": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vec3"
+          },
+          "minItems": 3
+        },
+        "material_id": {
+          "$ref": "#/$defs/id"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "vertices_m",
+        "material_id",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "material": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "diffuse_reflectance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "optical_model": {
+          "const": "opaque_diffuse"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "required": [
+        "id",
+        "diffuse_reflectance",
+        "optical_model",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "luminaire": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "ies_asset_id": {
+          "$ref": "#/$defs/id"
+        },
+        "photometric_center_m": {
+          "$ref": "#/$defs/vec3"
+        },
+        "orientation_wxyz": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "optical_axis_world": {
+          "$ref": "#/$defs/vec3"
+        },
+        "output_multiplier": {
+          "type": "number",
+          "minimum": 0
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "required": [
+        "id",
+        "ies_asset_id",
+        "photometric_center_m",
+        "orientation_wxyz",
+        "optical_axis_world",
+        "output_multiplier",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "point": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "position_m": {
+          "$ref": "#/$defs/vec3"
+        },
+        "normal": {
+          "$ref": "#/$defs/vec3"
+        },
+        "quantity": {
+          "const": "illuminance_normal"
+        }
+      },
+      "required": [
+        "id",
+        "position_m",
+        "normal",
+        "quantity"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "disposition": {
+          "const": "accepted_for_benchmark"
+        }
+      },
+      "required": [
+        "id",
+        "actor",
+        "basis",
+        "disposition"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

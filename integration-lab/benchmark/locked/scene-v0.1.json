@@ -1,0 +1,260 @@
+{
+  "schema_version": "0.1",
+  "units": {
+    "length": "m",
+    "illuminance": "lx"
+  },
+  "frame": {
+    "axes": "right-handed Z up",
+    "cad_wcs_origin": [
+      -212.7729260275802,
+      -210.6328682384362,
+      0
+    ],
+    "cad_insunits_header": 4,
+    "cad_m_per_unit": 0.0254,
+    "scale_evidence": "254 x 250 drawing units agree with annotation 21'2 x 20'10 in inches",
+    "transform": "model = (CAD WCS - cad_wcs_origin) * cad_m_per_unit"
+  },
+  "sources": {
+    "cad": {
+      "source": "https://github.com/jscad/sample-files/blob/f6f6485e7286a50c4c304d697be9cc9f7e64beb6/dxf/dxf-parser/floorplan.dxf",
+      "license": "MIT per the pinned repository README, unless specified otherwise; original standalone LICENSE link returns 404",
+      "sha256": "6d761ecb1ab59664425eb1dcc6837a12611536c8e03e3f7855951a76786d159c"
+    },
+    "ies": {
+      "source": "https://www.signify.com/en-za/prof/indoor-luminaires/recessed/philips-coreline-panel-gen6/911401800287_EU/product",
+      "download": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=911401800287&locale=en_AA",
+      "sha256": "7d957b2be42834714567e69d029586c03bc39cfc10768937455170259b2d012c",
+      "manufacturer": "Signify / Philips",
+      "product": "911401800287",
+      "test_id": "LVC2240324"
+    }
+  },
+  "room": {
+    "id": "bishop-overland-garage",
+    "label": "%%u2 CAR GARAGE",
+    "footprint_m": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        6.4516,
+        0.0
+      ],
+      [
+        6.4516,
+        6.35
+      ],
+      [
+        0.0,
+        6.35
+      ]
+    ],
+    "area_m2": 40.96766,
+    "source_entities": {
+      "west_inner_wall": {
+        "handle": "158E",
+        "layer": "xref-Bishop-Overland-08$0$A-WALL",
+        "type": "LINE"
+      },
+      "east_inner_wall": {
+        "handle": "1584",
+        "layer": "xref-Bishop-Overland-08$0$A-WALL",
+        "type": "LINE"
+      },
+      "south_west_jamb": {
+        "handle": "1590",
+        "layer": "xref-Bishop-Overland-08$0$A-WALL",
+        "type": "LINE"
+      },
+      "south_east_jamb": {
+        "handle": "1586",
+        "layer": "xref-Bishop-Overland-08$0$A-WALL",
+        "type": "LINE"
+      },
+      "north_west_wall": {
+        "handle": "1591",
+        "layer": "xref-Bishop-Overland-08$0$A-WALL",
+        "type": "LINE"
+      },
+      "north_east_wall": {
+        "handle": "16E1",
+        "layer": "xref-Bishop-Overland-08$0$A-WALL",
+        "type": "LINE"
+      },
+      "north_door": {
+        "handle": "16FF",
+        "layer": "xref-Bishop-Overland-08$0$A-OPENING",
+        "type": "LINE"
+      },
+      "south_overhead_door": {
+        "handle": "1581",
+        "layer": "xref-Bishop-Overland-08$0$A-GARAGE-DOOR",
+        "type": "LWPOLYLINE"
+      },
+      "room_label": {
+        "handle": "1400",
+        "layer": "A-NOTE",
+        "type": "TEXT"
+      },
+      "dimension_text": {
+        "handle": "1462",
+        "layer": "A-NOTE",
+        "type": "TEXT"
+      }
+    },
+    "height_m": 2.7,
+    "reflectance": {
+      "ceiling": 0.7,
+      "wall": 0.5,
+      "floor": 0.2
+    },
+    "boundary_conditions": "closed opaque doors with nominal wall reflectance"
+  },
+  "luminaire": {
+    "id": "L01",
+    "xyz_m": [
+      3.2258,
+      3.175,
+      2.65
+    ],
+    "basis": "IES centre",
+    "rotation_deg_z": 0,
+    "direction": [
+      0,
+      0,
+      -1
+    ],
+    "light_output_multiplier": 1.0
+  },
+  "calculation": {
+    "daylight": false,
+    "maintenance_factor": 1,
+    "points": [
+      {
+        "id": "P11",
+        "xyz_m": [
+          1.075267,
+          1.058333,
+          0.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "P12",
+        "xyz_m": [
+          3.2258,
+          1.058333,
+          0.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "P13",
+        "xyz_m": [
+          5.376333,
+          1.058333,
+          0.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "P21",
+        "xyz_m": [
+          1.075267,
+          3.175,
+          0.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "P22",
+        "xyz_m": [
+          3.2258,
+          3.175,
+          0.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "P23",
+        "xyz_m": [
+          5.376333,
+          3.175,
+          0.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "P31",
+        "xyz_m": [
+          1.075267,
+          5.291667,
+          0.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "P32",
+        "xyz_m": [
+          3.2258,
+          5.291667,
+          0.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "P33",
+        "xyz_m": [
+          5.376333,
+          5.291667,
+          0.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "assumptions": [
+    "Height, finish reflectance, fixture and workplane are benchmark inputs",
+    "Garage doors closed, equipment and fittings omitted"
+  ],
+  "dialux_status": "pending"
+}

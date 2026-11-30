@@ -1,0 +1,718 @@
+{
+  "schema_version": "1.0",
+  "scene_id": "bishop-overland-garage-v1",
+  "units": {
+    "length": "m",
+    "angle": "deg",
+    "illuminance": "lx"
+  },
+  "frame": {
+    "convention": "right_handed_z_up",
+    "cad_asset_id": "cad",
+    "cad_origin_wcs": [
+      -212.7729260275802,
+      -210.6328682384362,
+      0
+    ],
+    "cad_unit_scale_m": 0.0254,
+    "cad_to_scene_row_major": [
+      [
+        0.0254,
+        0,
+        0,
+        5.404432321100537
+      ],
+      [
+        0,
+        0.0254,
+        0,
+        5.350074853256279
+      ],
+      [
+        0,
+        0,
+        0.0254,
+        0.0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "reason": "254 x 250 drawing units agree with annotation 21'2 x 20'10 in inches"
+  },
+  "assets": {
+    "cad": {
+      "uri": "https://github.com/jscad/sample-files/blob/f6f6485e7286a50c4c304d697be9cc9f7e64beb6/dxf/dxf-parser/floorplan.dxf",
+      "sha256": "6d761ecb1ab59664425eb1dcc6837a12611536c8e03e3f7855951a76786d159c",
+      "media_type": "application/dxf",
+      "rights": "MIT per the pinned repository README, unless specified otherwise; original standalone LICENSE link returns 404",
+      "role": "drawing"
+    },
+    "ies": {
+      "uri": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=911401800287&locale=en_AA",
+      "sha256": "7d957b2be42834714567e69d029586c03bc39cfc10768937455170259b2d012c",
+      "media_type": "text/plain",
+      "rights": "Manufacturer photometry provided for lighting planning",
+      "role": "photometry"
+    }
+  },
+  "reviews": [
+    {
+      "id": "garage-phase1-review",
+      "actor": "Phase 1 benchmark operator",
+      "basis": "Pinned CAD dimensions and assumptions from the Phase 1 engineering report",
+      "disposition": "accepted_for_benchmark"
+    }
+  ],
+  "spaces": [
+    {
+      "id": "bishop-overland-garage",
+      "label": "2 CAR GARAGE",
+      "surfaces": [
+        {
+          "id": "floor",
+          "kind": "floor",
+          "vertices_m": [
+            [
+              0.0,
+              0.0,
+              0
+            ],
+            [
+              6.4516,
+              0.0,
+              0
+            ],
+            [
+              6.4516,
+              6.35,
+              0
+            ],
+            [
+              0.0,
+              6.35,
+              0
+            ]
+          ],
+          "material_id": "mat-floor",
+          "provenance": {
+            "method": "reviewed_derived",
+            "status": "accepted_for_benchmark",
+            "sources": [
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 158E (west_inner_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1584 (east_inner_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1590 (south_west_jamb)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1586 (south_east_jamb)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1591 (north_west_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 16E1 (north_east_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 16FF (north_door)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1581 (south_overhead_door)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1462 (dimension_text)"
+              }
+            ],
+            "note": "DXF enclosure; assumed level, 2.7 m ceiling and closed doors.",
+            "review_id": "garage-phase1-review"
+          }
+        },
+        {
+          "id": "ceiling",
+          "kind": "ceiling",
+          "vertices_m": [
+            [
+              0.0,
+              6.35,
+              2.7
+            ],
+            [
+              6.4516,
+              6.35,
+              2.7
+            ],
+            [
+              6.4516,
+              0.0,
+              2.7
+            ],
+            [
+              0.0,
+              0.0,
+              2.7
+            ]
+          ],
+          "material_id": "mat-ceiling",
+          "provenance": {
+            "method": "reviewed_derived",
+            "status": "accepted_for_benchmark",
+            "sources": [
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 158E (west_inner_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1584 (east_inner_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1590 (south_west_jamb)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1586 (south_east_jamb)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1591 (north_west_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 16E1 (north_east_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 16FF (north_door)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1581 (south_overhead_door)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1462 (dimension_text)"
+              }
+            ],
+            "note": "DXF enclosure; assumed level, 2.7 m ceiling and closed doors.",
+            "review_id": "garage-phase1-review"
+          }
+        },
+        {
+          "id": "wall_1",
+          "kind": "wall",
+          "vertices_m": [
+            [
+              0.0,
+              0.0,
+              0
+            ],
+            [
+              0.0,
+              0.0,
+              2.7
+            ],
+            [
+              6.4516,
+              0.0,
+              2.7
+            ],
+            [
+              6.4516,
+              0.0,
+              0
+            ]
+          ],
+          "material_id": "mat-wall",
+          "provenance": {
+            "method": "reviewed_derived",
+            "status": "accepted_for_benchmark",
+            "sources": [
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 158E (west_inner_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1584 (east_inner_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1590 (south_west_jamb)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1586 (south_east_jamb)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1591 (north_west_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 16E1 (north_east_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 16FF (north_door)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1581 (south_overhead_door)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1462 (dimension_text)"
+              }
+            ],
+            "note": "DXF enclosure; assumed level, 2.7 m ceiling and closed doors.",
+            "review_id": "garage-phase1-review"
+          }
+        },
+        {
+          "id": "wall_2",
+          "kind": "wall",
+          "vertices_m": [
+            [
+              6.4516,
+              0.0,
+              0
+            ],
+            [
+              6.4516,
+              0.0,
+              2.7
+            ],
+            [
+              6.4516,
+              6.35,
+              2.7
+            ],
+            [
+              6.4516,
+              6.35,
+              0
+            ]
+          ],
+          "material_id": "mat-wall",
+          "provenance": {
+            "method": "reviewed_derived",
+            "status": "accepted_for_benchmark",
+            "sources": [
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 158E (west_inner_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1584 (east_inner_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1590 (south_west_jamb)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1586 (south_east_jamb)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1591 (north_west_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 16E1 (north_east_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 16FF (north_door)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1581 (south_overhead_door)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1462 (dimension_text)"
+              }
+            ],
+            "note": "DXF enclosure; assumed level, 2.7 m ceiling and closed doors.",
+            "review_id": "garage-phase1-review"
+          }
+        },
+        {
+          "id": "wall_3",
+          "kind": "wall",
+          "vertices_m": [
+            [
+              6.4516,
+              6.35,
+              0
+            ],
+            [
+              6.4516,
+              6.35,
+              2.7
+            ],
+            [
+              0.0,
+              6.35,
+              2.7
+            ],
+            [
+              0.0,
+              6.35,
+              0
+            ]
+          ],
+          "material_id": "mat-wall",
+          "provenance": {
+            "method": "reviewed_derived",
+            "status": "accepted_for_benchmark",
+            "sources": [
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 158E (west_inner_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1584 (east_inner_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1590 (south_west_jamb)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1586 (south_east_jamb)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1591 (north_west_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 16E1 (north_east_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 16FF (north_door)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1581 (south_overhead_door)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1462 (dimension_text)"
+              }
+            ],
+            "note": "DXF enclosure; assumed level, 2.7 m ceiling and closed doors.",
+            "review_id": "garage-phase1-review"
+          }
+        },
+        {
+          "id": "wall_4",
+          "kind": "wall",
+          "vertices_m": [
+            [
+              0.0,
+              6.35,
+              0
+            ],
+            [
+              0.0,
+              6.35,
+              2.7
+            ],
+            [
+              0.0,
+              0.0,
+              2.7
+            ],
+            [
+              0.0,
+              0.0,
+              0
+            ]
+          ],
+          "material_id": "mat-wall",
+          "provenance": {
+            "method": "reviewed_derived",
+            "status": "accepted_for_benchmark",
+            "sources": [
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 158E (west_inner_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1584 (east_inner_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1590 (south_west_jamb)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1586 (south_east_jamb)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1591 (north_west_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 16E1 (north_east_wall)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 16FF (north_door)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1581 (south_overhead_door)"
+              },
+              {
+                "asset_id": "cad",
+                "selector": "DXF handle 1462 (dimension_text)"
+              }
+            ],
+            "note": "DXF enclosure; assumed level, 2.7 m ceiling and closed doors.",
+            "review_id": "garage-phase1-review"
+          }
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "mat-ceiling",
+      "diffuse_reflectance": 0.7,
+      "optical_model": "opaque_diffuse",
+      "provenance": {
+        "method": "manual_assumption",
+        "status": "accepted_for_benchmark",
+        "sources": [],
+        "note": "Fixed benchmark finish.",
+        "review_id": "garage-phase1-review"
+      }
+    },
+    {
+      "id": "mat-wall",
+      "diffuse_reflectance": 0.5,
+      "optical_model": "opaque_diffuse",
+      "provenance": {
+        "method": "manual_assumption",
+        "status": "accepted_for_benchmark",
+        "sources": [],
+        "note": "Fixed benchmark finish.",
+        "review_id": "garage-phase1-review"
+      }
+    },
+    {
+      "id": "mat-floor",
+      "diffuse_reflectance": 0.2,
+      "optical_model": "opaque_diffuse",
+      "provenance": {
+        "method": "manual_assumption",
+        "status": "accepted_for_benchmark",
+        "sources": [],
+        "note": "Fixed benchmark finish.",
+        "review_id": "garage-phase1-review"
+      }
+    }
+  ],
+  "luminaires": [
+    {
+      "id": "L01",
+      "ies_asset_id": "ies",
+      "photometric_center_m": [
+        3.2258,
+        3.175,
+        2.65
+      ],
+      "orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "optical_axis_world": [
+        0,
+        0,
+        -1
+      ],
+      "output_multiplier": 1.0,
+      "provenance": {
+        "method": "manual_assumption",
+        "status": "accepted_for_benchmark",
+        "sources": [
+          {
+            "asset_id": "ies",
+            "selector": "LM-63 TEST LVC2240324"
+          }
+        ],
+        "note": "Fixture placement from the benchmark settings.",
+        "review_id": "garage-phase1-review"
+      }
+    }
+  ],
+  "calculation": {
+    "daylight": false,
+    "maintenance_factor": 1,
+    "measurement_set_id": "workplane-3x3",
+    "space_id": "bishop-overland-garage",
+    "points": [
+      {
+        "id": "P11",
+        "position_m": [
+          1.075267,
+          1.058333,
+          0.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "quantity": "illuminance_normal"
+      },
+      {
+        "id": "P12",
+        "position_m": [
+          3.2258,
+          1.058333,
+          0.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "quantity": "illuminance_normal"
+      },
+      {
+        "id": "P13",
+        "position_m": [
+          5.376333,
+          1.058333,
+          0.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "quantity": "illuminance_normal"
+      },
+      {
+        "id": "P21",
+        "position_m": [
+          1.075267,
+          3.175,
+          0.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "quantity": "illuminance_normal"
+      },
+      {
+        "id": "P22",
+        "position_m": [
+          3.2258,
+          3.175,
+          0.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "quantity": "illuminance_normal"
+      },
+      {
+        "id": "P23",
+        "position_m": [
+          5.376333,
+          3.175,
+          0.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "quantity": "illuminance_normal"
+      },
+      {
+        "id": "P31",
+        "position_m": [
+          1.075267,
+          5.291667,
+          0.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "quantity": "illuminance_normal"
+      },
+      {
+        "id": "P32",
+        "position_m": [
+          3.2258,
+          5.291667,
+          0.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "quantity": "illuminance_normal"
+      },
+      {
+        "id": "P33",
+        "position_m": [
+          5.376333,
+          5.291667,
+          0.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "quantity": "illuminance_normal"
+      }
+    ],
+    "provenance": {
+      "method": "manual_assumption",
+      "status": "accepted_for_benchmark",
+      "sources": [],
+      "note": "0.8 m cell-centred workplane grid.",
+      "review_id": "garage-phase1-review"
+    }
+  }
+}

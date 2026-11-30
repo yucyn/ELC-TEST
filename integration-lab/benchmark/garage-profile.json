@@ -1,0 +1,19 @@
+{
+  "profile_id": "bishop-overland-garage-v1",
+  "scope": "Fixed nine-point electric-light cross-engine regression",
+  "point_count": 9,
+  "reference_resolution_lux": 1,
+  "coordinate_tolerance_m": 0.001,
+  "normal_tolerance": 0.000001,
+  "scene_sha256": "0670a4ff3adff2e148a012908aee5eed2df5f595f20ee6424a426ceede666289",
+  "reference_csv_sha256": "d5b5021b77d268370eafb581452804126ecfa357f630a6112af68dd98a46ae80",
+  "source_chart_sha256": "ca487dba2967cc446641d9827f8e636b0267ed9be24213fffc5b44da38e5c39f",
+  "limits_lux": {
+    "abs_bias": 1.5,
+    "mae": 2.5,
+    "rmse": 3.0,
+    "point_floor": 3.0,
+    "point_cap": 8.0
+  },
+  "point_fraction_of_reference": 0.03
+}

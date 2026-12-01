@@ -19,7 +19,7 @@
 
 新增水平計算面，中心為 (3.2258, 3.1750, 0.8000) m，尺寸與內框一致。採垂直於面的照度、零高度偏移、固定 X/Y 各 3 點且不在邊緣配置。使用 DIALux 的 Plans → Value Charts 匯出 DXF，從值圖向量字形逐一抄錄整數 lx，從 DLX_CALC 圖層的幾何點標記取 XY，Z 與法向取已核對的專案設定。DXF 的 INSUNITS=1 標頭與實際輸出座標不一致，依匯出內框的 6.4516 × 6.3500 數值確認座標為公尺。請以 Calculation surface 1 的九個點比對；專案另有一個預設工作面，網格與範圍不同。
 
-## CAD、Blender 與 Radiance 試跑
+## 本機 CAD、Blender 與 Radiance 試跑
 
 Blender 4.5.17 LTS 已從共用場景建立六個朝內的表面和燈具位置標記。重新開啟 .blend 驗證了表面數、公制單位及 CAD 雜湊。Radiance 使用同一批六面、原廠 IES 和九個指定測點。ies2rad 提示燈色型別缺失，採預設。rtrace 以法向入射照度模式和五次環境反射計算。詳細參數、SHA-256 和版本見 run.json。Radiance 發行包標為 rad6R0P3，rtrace 實際回報 6.1a / 84f888ec65。
 
@@ -33,7 +33,7 @@ Blender 4.5.17 LTS 已從共用場景建立六個朝內的表面和燈具位置�
 
 九點平均 96.08 lx，最小 25.39 lx，最小／平均 0.264。
 
-## 九點逐點比對
+## 本機九點逐點比對
 
 九個 ID 均一對一配對，最大座標差 0.0006 mm（容差 1 mm）。差值定義為 Radiance 減 DIALux。
 
@@ -55,6 +55,64 @@ DIALux 值圖解析度為 1 lx，指標以匯出的整數值計算。本案例�
 
 ## 重現與比對
 
-在有 Phase 1 套件的 Windows 環境執行 python benchmark/prepare.py <DXF> <IES> <輸出目錄>。程式驗證原檔雜湊，輸出 scene.json 與 points.csv。使用 python benchmark/candidate.py scene.json <IES> <Phase 1 engines 目錄> <新的試算輸出目錄> 可重跑 Blender 與 Radiance。兩款引擎均有對齊的實際結果後，執行 python benchmark/compare.py scene.json dialux.csv radiance.csv。比對器以點 ID 及 1 mm 座標容差對齊結果，檢查法向、重複與缺漏，計算偏差、MAE、RMSE、最大絕對誤差及均勻度。1 mm 是資料對位容差，照度允收門檻仍待定。已驗證比對器會拒絕缺少 lux 欄的測點清單。
+在有 Phase 1 套件的 Windows 環境執行 python benchmark/prepare.py <DXF> <IES> <輸出目錄>。程式驗證原檔雜湊，輸出 scene.json 與 points.csv。使用 python benchmark/candidate.py scene.json <IES> <Phase 1 engines 目錄> <新的試算輸出目錄> 可重跑 Blender 與 Radiance。兩款引擎均有對齊的實際結果後，執行 python benchmark/compare.py scene.json dialux.csv radiance.csv。比對器以點 ID 及 1 mm 座標容差對齊結果，檢查法向、重複與缺漏，計算偏差、MAE、RMSE、最大絕對誤差及均勻度。1 mm 是資料對位容差。固定車庫的照度回歸門檻見下方主分支驗收。已驗證比對器會拒絕缺少 lux 欄的測點清單。
 
 DIALux 值圖轉換指令為 python benchmark/dialux_chart.py scene.json DIALux-Value-Chart.dxf benchmark/dialux-review.json dialux.csv。review 記錄 EVO、DXF 雜湊及經目視核對的值圖標籤；比對 JSON 記錄共用場景及雙方 CSV 雜湊。
+
+## Phase 1 主分支完整 Windows 驗收
+
+2026-11-30 在 `main` 的 PR #1 合併提交 `dfe653abfd176c7655cbecb4f12c2bea2d947cdd` 手動觸發 **Spatial Core Windows #4**。GitHub 託管 Windows runner 的 `checks` 與 `verified-engines` 均成功，`bishop-overland-garage-v1` 九點全數通過。以下為此次託管執行結果，前段保留本機試跑紀錄。
+
+[合併提交](https://github.com/yucyn/ELC-TEST/commit/dfe653abfd176c7655cbecb4f12c2bea2d947cdd) · [Windows CI #4](https://github.com/yucyn/ELC-TEST/actions/runs/46389826513) · [驗收產物](https://github.com/yucyn/ELC-TEST/actions/runs/46389826513/artifacts/15361399283)
+
+### 九點結果
+
+差值為 Radiance 減 DIALux。顯示值取至小數第三位，驗收使用未四捨五入的運算值。
+
+| 測點 | DIALux（lx） | Radiance（lx） | 差值（lx） | 絕對差上限（lx） | 判定 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| P11 | 26 | 25.381 | -0.619 | 3.0 | 通過 |
+| P12 | 67 | 65.748 | -1.252 | 3.0 | 通過 |
+| P13 | 26 | 25.387 | -0.613 | 3.0 | 通過 |
+| P21 | 64 | 62.977 | -1.023 | 3.0 | 通過 |
+| P22 | 502 | 505.460 | +3.460 | 8.0 | 通過 |
+| P23 | 64 | 63.023 | -0.977 | 3.0 | 通過 |
+| P31 | 26 | 25.416 | -0.584 | 3.0 | 通過 |
+| P32 | 67 | 65.626 | -1.374 | 3.0 | 通過 |
+| P33 | 26 | 25.364 | -0.636 | 3.0 | 通過 |
+
+| 指標 | 結果（lx） | 原允收門檻（lx） |
+| --- | ---: | ---: |
+| 平均偏差 | -0.402 | 絕對值 ≤ 1.5 |
+| MAE | 1.171 | ≤ 2.5 |
+| RMSE | 1.450 | ≤ 3.0 |
+
+最大單點絕對差為 P22 的 3.460 lx，通過該點 8.0 lx 的上限。比對器檢查了九個測點 ID、法向與 1 mm 座標容差。已核對產物 ZIP 與執行清單的 SHA-256，Radiance 清單與 Benchmark 均對應原先鎖定的輸入。
+
+| 驗證資料 | SHA-256 |
+| --- | --- |
+| 原廠 IES | `7d957b2be42834714567e69d029586c03bc39cfc10768937455170259b2d012c` |
+| DIALux 參考 CSV | `d5b5021b77d268370eafb581452804126ecfa357f630a6112af68dd98a46ae80` |
+| Spatial Core 1.0 場景 | `ce543134ad6b12b26f3647516c2bd994d2eed2689cba9ceca096b573fb924876` |
+| 託管產物 ZIP | `bde8d85139fc27639fbaa416b263b1149969eaad58e2f0accf559683b526c307` |
+
+### 重現此次驗收
+
+- **GitHub Actions**：在 `Spatial Core Windows` 選擇 `Run workflow` 並使用 `main`。若要重現這份報告，先確認 `main` 指向上述合併提交。完整工作從既有 `ELC_GARAGE_IES_BASE64` secret 取得鎖定 IES。完成後下載 `spatial-core-garage`，核對 `benchmark.json`、`run.json` 與 `radiance/manifest.json`。
+- **本機 Windows**：切到上述合併提交，使用 CPython 3.13.3 x64。將固定版 DXF 與原始 IES 放入 `benchmark-inputs/`，檔名及雜湊依 [sources.json](sources.json)。在儲存庫根目錄執行下列 PowerShell。DIALux 參考 CSV 由儲存庫中的鎖定檔提供。
+
+```powershell
+python -m venv .venv
+$python = '.\.venv\Scripts\python.exe'
+$env:PYTHONPATH = 'integration-lab/benchmark;integration-lab/spatial-core'
+& $python -m pip install --only-binary=:all: --require-hashes -r integration-lab/requirements-win-cp313.lock -r integration-lab/spatial-core/schema-deps-win-cp313.lock
+& $python integration-lab/bootstrap.py --engines engines
+& $python -X utf8 -m unittest discover -s integration-lab/spatial-core -p 'test_*.py' -v
+& $python -X utf8 integration-lab/spatial-core/run_garage.py --cad benchmark-inputs/garage.dxf --ies benchmark-inputs/panel.ies --engines engines --out benchmark-run
+```
+
+### 已知限制
+
+- 本次門檻適用這個固定車庫的跨引擎回歸。DIALux 參考取自原生 DXF 值圖，解析度為 1 lx；房高、反射率及封閉門狀態採基準設定，尚無現場量測。
+- Worker 支援單一凸形封閉空間、單一向下燈具及純電光，維護係數與光輸出倍率固定為 1。AI 候選尚未進入正式計算。
+- GitHub Actions 使用凍結的 DIALux 參考 CSV。若重新取得 IES，原廠回傳檔的日期欄位可能改變，重現時須核對原始位元組雜湊。

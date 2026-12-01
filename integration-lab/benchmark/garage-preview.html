@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Bishop–Overland 車庫｜Phase 1 3D 照度比對</title>
+<style>
+:root{color-scheme:light dark;--font-size-base:1rem;--foreground:light-dark(#17212b,#edf1f5);--muted:light-dark(#e9eff4,#252d38);--muted-foreground:light-dark(#4b5863,#adb8c5);--border:light-dark(#a6b3bf,#5e6d7a);--accent:light-dark(#dceafd,#263e57);--accent-foreground:var(--foreground);--viz-series-1:light-dark(#1864bc,#77adff);--viz-series-2:light-dark(#b44823,#ff9a70);--viz-series-3:light-dark(#866400,#e6c058)}
+body{font:1rem/1.5 system-ui,sans-serif;color:var(--foreground);margin:0;padding:1rem}
+main{max-width:54rem;margin-inline:auto}h2,p{margin:0}
+.viz-row,.viz-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+.btn{font:inherit;color:inherit;background:var(--muted);border:1px solid var(--border);border-radius:.4rem;padding:.3rem .65rem}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-foreground)}
+.btn-ghost{border-color:transparent;background:transparent}
+.table{border-collapse:collapse;width:100%;text-align:left}
+.table th,.table td{border-bottom:1px solid var(--border);padding:.28rem .25rem}
+.table-responsive{overflow-x:auto}.text-end{text-align:right}.text-small{font-size:.85rem}.tabular-nums{font-variant-numeric:tabular-nums}
+.cursor-interaction,.btn{cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<p>車庫 6.4516 × 6.3500 × 2.7000 m · 測點工作面 0.80 m</p>
+<section id="elc-garage-main">
+  <h2>車庫 3D 照度比對</h2>
+  <div class="viz-controls">
+    <button type="button" class="btn" data-view="orbit" aria-pressed="true">3D</button>
+    <button type="button" class="btn" data-view="top" aria-pressed="false">俯視</button>
+    <label class="form-label">旋轉 <input class="form-range" type="range" min="-180" max="180" value="-24" /></label>
+  </div>
+  <svg role="img" aria-label="車庫透視投影，含 L01 燈具、九個 0.80 公尺工作面測點及其照度差" ></svg>
+  <div class="viz-row elc-key">
+    <span><i class="elc-lamp"></i> L01 配光中心 · 2.65 m</span>
+    <span><i class="elc-neg"></i> Radiance 較低</span>
+    <span><i class="elc-pos"></i> Radiance 較高</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-sm tabular-nums">
+      <thead><tr><th scope="col">測點</th><th scope="col" class="text-end">DIALux (lx)</th><th scope="col" class="text-end">Radiance (lx)</th><th scope="col" class="text-end">差值 (lx)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <a class="text-small" href="https://github.com/yucyn/ELC-TEST/actions/runs/46389826513">main Windows 驗收 #4 · 9／9 通過</a>
+</section>
+<style>
+  #elc-garage-main { display:grid; gap:calc(var(--font-size-base) * .65); }
+  #elc-garage-main svg { width:100%; height:clamp(245px, 48vw, 400px); display:block; overflow:hidden; touch-action:pan-y; }
+  #elc-garage-main .form-label { display:flex; align-items:center; gap:.6em; }
+  #elc-garage-main .form-range { width:8em; }
+  #elc-garage-main .elc-key { gap:.6em 1em; }
+  #elc-garage-main .elc-key i { display:inline-block; width:.65em; height:.65em; border-radius:50%; background:currentColor; }
+  #elc-garage-main .elc-lamp { color:var(--viz-series-3); }
+  #elc-garage-main .elc-neg { color:var(--viz-series-1); }
+  #elc-garage-main .elc-pos { color:var(--viz-series-2); }
+  #elc-garage-main .selected-row { background:var(--accent); color:var(--accent-foreground); }
+  #elc-garage-main .point-hit { cursor:inherit; }
+  #elc-garage-main .delta { white-space:nowrap; }
+</style>
+<script>
+(() => {
+  const root = document.getElementById("elc-garage-main");
+  const plot = root.querySelector("svg");
+  const slider = root.querySelector("input");
+  const body = root.querySelector("tbody");
+  const points = [
+    ["P11",1.075267,1.058333,26,25.3809649],["P12",3.2258,1.058333,67,65.7481678],["P13",5.376333,1.058333,26,25.3873910],
+    ["P21",1.075267,3.175,64,62.9772478],["P22",3.2258,3.175,502,505.4598420],["P23",5.376333,3.175,64,63.0226064],
+    ["P31",1.075267,5.291667,26,25.4161026],["P32",3.2258,5.291667,67,65.6257676],["P33",5.376333,5.291667,26,25.3641568]
+  ];
+  const signed = n => (n < 0 ? "−" : "+") + Math.abs(n).toFixed(3);
+  let selected = "P22", view = "orbit", azimuth = -24, drag = null;
+  const w = 6.4516, d = 6.35, h = 2.7;
+  const outline = z => [[0,0,z],[w,0,z],[w,d,z],[0,d,z]];
+  const floor = outline(0), roof = outline(h), plane = outline(.8);
+  const source = [3.2258,3.175,2.65];
+  const lamp = [[2.9488,2.898,2.65],[3.5028,2.898,2.65],[3.5028,3.452,2.65],[2.9488,3.452,2.65]];
+  const vars = name => "var(--" + name + ")";
+  function draw() {
+    const width = plot.clientWidth, height = plot.clientHeight;
+    if (!width || !height) return;
+    plot.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    const a = (view === "top" ? 0 : azimuth) * Math.PI / 180;
+    const e = (view === "top" ? 90 : 37) * Math.PI / 180;
+    const project = ([x,y,z]) => {
+      x -= w/2; y -= d/2;
+      return [x*Math.cos(a)+y*Math.sin(a), -(-x*Math.sin(a)+y*Math.cos(a))*Math.sin(e)-z*Math.cos(e)];
+    };
+    const bounds = [...floor,...roof].map(project);
+    const min = [0,1].map(i => Math.min(...bounds.map(p=>p[i])));
+    const max = [0,1].map(i => Math.max(...bounds.map(p=>p[i])));
+    const scale = Math.min((width-52)/(max[0]-min[0]), (height-52)/(max[1]-min[1]));
+    const pos = p => project(p).map((v,i)=>(i ? height : width)/2+(v-(min[i]+max[i])/2)*scale);
+    const fg=vars("foreground"), muted=vars("muted-foreground"), border=vars("border");
+    const poly = (v,fill,stroke,dash="") => `<polygon points="${v.map(p=>pos(p).join(",")).join(" ")}" fill="${fill}" stroke="${stroke}" stroke-dasharray="${dash}"/>`;
+    const line = (v,u,stroke,dash="") => {
+      const [x,y]=pos(v),[a,b]=pos(u);
+      return `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${stroke}" stroke-dasharray="${dash}"/>`;
+    };
+    let marks = poly(floor,vars("muted"),border);
+    if(view==="orbit"){
+      for(let i=0;i<4;i++) marks+=line(floor[i],roof[i],border);
+      marks+=poly(roof,"none",border)+poly(plane,"none",muted,"4 4");
+      marks+=line(source,[source[0],source[1],.8],vars("viz-series-3"),"3 4");
+    }
+    for (const [id,x,y,ref,rad] of points) {
+      const [u,v]=pos([x,y,.8]), delta=rad-ref, color=vars(delta<0?"viz-series-1":"viz-series-2");
+      marks+=`<g data-point="${id}" class="point-hit cursor-interaction"><circle cx="${u}" cy="${v}" r="16" fill="transparent"/>`;
+      if (id===selected) marks+=`<circle cx="${u}" cy="${v}" r="10" fill="none" stroke="${fg}"/>`;
+      const label=width>=520 ? id+" "+signed(delta) : id;
+      marks+=`<circle cx="${u}" cy="${v}" r="5" fill="${color}"/><text x="${u}" y="${v+21}" text-anchor="middle" fill="${fg}">${label}</text></g>`;
+    }
+    if (view==="orbit"){
+      const [x,y]=pos(source);
+      marks+=poly(lamp,vars("viz-series-3"),"none")+`<text x="${x+10}" y="${y-15}" fill="${fg}">L01</text>`;
+    } else {
+      const [x,y]=pos(source);
+      marks+=`<circle cx="${x}" cy="${y}" r="14" fill="none" stroke="${vars("viz-series-3")}" stroke-dasharray="3 2"/><text x="${x}" y="${y-19}" text-anchor="middle" fill="${fg}">L01</text>`;
+    }
+    plot.innerHTML=marks;
+  }
+  function select(id){
+    selected=id;
+    for(const button of body.querySelectorAll("button")){
+      const active=button.dataset.point===id;
+      button.setAttribute("aria-pressed",String(active));
+      button.closest("tr").classList.toggle("selected-row",active);
+    }
+    draw();
+  }
+  function setView(next){
+    view=next;
+    slider.disabled=view==="top";
+    root.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));
+    draw();
+  }
+  body.innerHTML=points.map(([id,, ,ref,rad])=>`<tr><th scope="row"><button type="button" class="btn btn-ghost" data-point="${id}" aria-pressed="false">${id}</button></th><td class="text-end">${ref.toFixed(0)}</td><td class="text-end">${rad.toFixed(3)}</td><td class="text-end delta">${signed(rad-ref)}</td></tr>`).join("");
+  for(const button of root.querySelectorAll("[data-view]"))button.addEventListener("click",()=>{setView(button.dataset.view);select(selected);});
+  body.addEventListener("click",ev=>{const p=ev.target.closest("[data-point]");if(p)select(p.dataset.point);});
+  plot.addEventListener("click",ev=>{if(drag?.moved)return;const p=ev.target.closest("[data-point]");if(p)select(p.dataset.point);});
+  slider.addEventListener("input",()=>{azimuth=Number(slider.value);draw();});
+  slider.addEventListener("change",()=>select(selected));
+  plot.addEventListener("pointerdown",ev=>{if(view==="orbit")drag={start:ev.clientX,angle:azimuth,moved:false};});
+  plot.addEventListener("pointermove",ev=>{
+    if(!drag||!ev.buttons||view!=="orbit")return;
+    if(Math.abs(ev.clientX-drag.start)>4)drag.moved=true;
+    if(drag.moved){azimuth=((drag.angle+(ev.clientX-drag.start)*.7+540)%360)-180;slider.value=String(azimuth);draw();}
+  });
+  plot.addEventListener("pointerup",()=>{if(drag?.moved)select(selected);});
+  plot.addEventListener("pointercancel",()=>{drag=null;});
+  function restore(data){
+    const next=data?.modelContent?.point;
+    if(points.some(p=>p[0]===next))selected=next;
+    if(Number.isFinite(data?.privateContent?.azimuth))azimuth=Math.max(-180,Math.min(180,data.privateContent.azimuth));
+    slider.value=String(azimuth);
+    setView(data?.privateContent?.view==="top"?"top":"orbit");
+    body.querySelectorAll("button").forEach(b=>{const active=b.dataset.point===selected;b.setAttribute("aria-pressed",String(active));b.closest("tr").classList.toggle("selected-row",active);});
+  }
+  restore();
+  new ResizeObserver(draw).observe(plot);
+})();
+</script>
+
+</main>
+</body>
+</html>

@@ -65,6 +65,12 @@ DIALux 值圖轉換指令為 python benchmark/dialux_chart.py scene.json DIALux-
 
 [合併提交](https://github.com/yucyn/ELC-TEST/commit/dfe653abfd176c7655cbecb4f12c2bea2d947cdd) · [Windows CI #4](https://github.com/yucyn/ELC-TEST/actions/runs/46389826513) · [驗收產物](https://github.com/yucyn/ELC-TEST/actions/runs/46389826513/artifacts/15361399283)
 
+### 車庫 3D 預覽
+
+[取得可旋轉的車庫 3D 預覽](https://raw.githubusercontent.com/yucyn/ELC-TEST/e88184e1dfe89204fca5cc0a59147773af14edb3/integration-lab/benchmark/garage-preview.html) · [GitHub 檔案頁](garage-preview.html)
+
+將連結另存為 `garage-preview.html`，再用瀏覽器開啟。可拖曳車庫或使用滑桿旋轉，也可切換至俯視。L01 標示燈具配光中心（Z = 2.65 m），P11–P33 標示 0.80 m 工作面的九個測點。選取測點可同步定位表格，查看 DIALux、Radiance 與差值（Radiance 減 DIALux）。預覽使用本次 Windows CI #4 的驗收數據。
+
 ### 九點結果
 
 差值為 Radiance 減 DIALux。顯示值取至小數第三位，驗收使用未四捨五入的運算值。

@@ -30,7 +30,8 @@ class Worker:
         scene = json.loads(request.scene.path.read_text(encoding="utf-8"))
         validate(scene)
         settings = json.loads(request.parameters.path.read_text(encoding="utf-8"))
-        require(settings == {"profile": "bishop-overland-garage-v1"}, "Unknown worker parameters")
+        require(settings in ({"profile": "bishop-overland-garage-v1"},
+                             {"profile": "bishop-overland-garage-dual-v1"}), "Unknown worker parameters")
         out = request.output_dir
         out.mkdir()
         started = datetime.now(timezone.utc).isoformat()
@@ -84,14 +85,16 @@ class RadianceAdapter(Worker):
 
     def compute(self, request, scene, mesh, execute):
         ies, = (item for item in request.inputs if item.role == "ies")
-        fixture = scene["luminaires"][0]
-        require(ies.sha256 == scene["assets"][fixture["ies_asset_id"]]["sha256"], "IES hash differs from scene")
-        w, _, _, z = fixture["orientation_wxyz"]
-        yaw = degrees(2 * atan2(z, w))
-        placement = {"rotation_deg_z": yaw, "xyz_m": fixture["photometric_center_m"]}
+        placements = []
+        for fixture in scene["luminaires"]:
+            require(ies.sha256 == scene["assets"][fixture["ies_asset_id"]]["sha256"],
+                    f"IES hash differs from scene for {fixture['id']}")
+            w, _, _, z = fixture["orientation_wxyz"]
+            placements.append({"rotation_deg_z": degrees(2 * atan2(z, w)),
+                               "xyz_m": fixture["photometric_center_m"]})
         points = [{"id": p["id"], "xyz_m": p["position_m"], "normal": p["normal"]}
                   for p in scene["calculation"]["points"]]
         reflectance = {m["id"]: m["diffuse_reflectance"] for m in scene["materials"]}
         version, _ = simulate_radiance(self.engines, request.output_dir, mesh, reflectance,
-                                       placement, points, ies.path, execute)
+                                       placements, points, ies.path, execute)
         return request.output_dir / "radiance.csv", version

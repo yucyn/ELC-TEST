@@ -1,0 +1,21 @@
+{
+  "profile_id": "bishop-overland-garage-dual-v1",
+  "scope": "Fixed ten-point two-luminaire electric-light cross-engine regression",
+  "point_count": 10,
+  "reference_resolution_lux": 1,
+  "coordinate_tolerance_m": 0.001,
+  "normal_tolerance": 1e-06,
+  "scene_sha256": "a4d41908c36c68e3d1643c720bca1a56fd4a0c3c72a28a70d0024fff7c4bd23a",
+  "reference_csv_sha256": "771f7db6d7fb218762dece2feedbf6960803c37d1d9a8dd4230771cc338b1d2f",
+  "source_chart_sha256": "4fdfd24b5d5a271019af9d7093c0135ac00398e3272c89052fb276d385b6b495",
+  "limits_lux": {
+    "abs_bias": 1.5,
+    "mae": 2.5,
+    "rmse": 3.0,
+    "point_floor": 3.0,
+    "point_cap": 8.0
+  },
+  "point_fraction_of_reference": 0.02,
+  "source_evo_sha256": "58f8134cf8c983f8bcc226eab79fa12364f3e81ab305df33c5b344410eda1cbb",
+  "acceptance_spec_sha256": "0318e6fc70527b1d8a2656c8f164b00aa2e7f3f6f07ad0ffaa40dbebb821a196"
+}

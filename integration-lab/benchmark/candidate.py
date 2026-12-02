@@ -48,18 +48,21 @@ def build_blender(engines, out, mesh, scene_path, execute=command):
     return version
 
 
-def simulate_radiance(engines, out, mesh, reflectance, fixture, points, ies, execute=command):
+def simulate_radiance(engines, out, mesh, reflectance, fixtures, points, ies, execute=command):
     radiance = engines / "radiance"
     binary = radiance / "bin"
     env = os.environ | {"RAYPATH": os.pathsep.join((".", str(radiance / "lib")))}
     rad_version = execute([binary / "rtrace.exe", "-version"], out, "radiance-version.err", env=env).decode().strip()
     if "84f888ec" not in rad_version:
         raise ValueError(rad_version)
-    execute([binary / "ies2rad.exe", "-o", "luminaire", ies], out, "ies2rad.err", env=env)
-    command_args = [binary / "xform.exe", "-rz", fixture["rotation_deg_z"], "-t",
-                    *fixture["xyz_m"], "luminaire.rad"]
     with (out / "placed.rad").open("wb") as stream:
-        execute(command_args, out, "xform.err", env=env, output=stream)
+        for index, fixture in enumerate(fixtures, start=1):
+            suffix = f"-{index}" if len(fixtures) > 1 else ""
+            name = f"luminaire{suffix}"
+            execute([binary / "ies2rad.exe", "-o", name, ies], out, f"ies2rad{suffix}.err", env=env)
+            command_args = [binary / "xform.exe", "-rz", fixture["rotation_deg_z"],
+                            "-t", *fixture["xyz_m"], f"{name}.rad"]
+            execute(command_args, out, f"xform{suffix}.err", env=env, output=stream)
     with (out / "room.rad").open("w", encoding="ascii") as stream:
         for name, rho in reflectance.items():
             stream.write(f"void plastic {name}\n0\n0\n5 {rho} {rho} {rho} 0 0\n\n")
@@ -101,7 +104,7 @@ def main():
     mesh = surfaces(room)
     version = build_blender(engines, out, mesh, args.scene.resolve())
     rad_version, trace_args = simulate_radiance(
-        engines, out, mesh, room["reflectance"], scene["luminaire"], scene["calculation"]["points"], ies,
+        engines, out, mesh, room["reflectance"], [scene["luminaire"]], scene["calculation"]["points"], ies,
     )
     files = ("garage.blend", "room.rad", "placed.rad", "radiance.csv", "radiance-rgb.txt", "points.pts")
     (out / "run.json").write_text(json.dumps({

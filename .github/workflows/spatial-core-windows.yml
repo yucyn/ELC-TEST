@@ -36,10 +36,27 @@ jobs:
         run: python -m unittest discover -s integration-lab/spatial-core -p 'test_*.py' -v
 
   verified-engines:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/lab/elc-phase-1')
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/lab/elc-phase-1') ||
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.head_ref == 'lab/dual-luminaire-verification')
     needs: checks
     runs-on: windows-2022
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: single
+            flags: ''
+            point_count: 9
+            artifact: spatial-core-garage
+          - case: dual
+            flags: --dual
+            point_count: 10
+            artifact: spatial-core-garage-dual
     env:
       PYTHONPATH: integration-lab/benchmark;integration-lab/spatial-core
       PYTHONUTF8: '1'
@@ -60,14 +77,25 @@ jobs:
         run: python integration-lab/spatial-core/ci_inputs.py benchmark-inputs
       - name: Install verified portable engines
         run: python integration-lab/bootstrap.py --engines engines
-      - name: Run Spatial Core 1.0 and locked DIALux comparison
+      - name: Run locked DIALux comparison
         run: |
-          python integration-lab/spatial-core/run_garage.py --cad benchmark-inputs/garage.dxf --ies benchmark-inputs/panel.ies --engines engines --out benchmark-run
+          python integration-lab/spatial-core/run_garage.py --cad benchmark-inputs/garage.dxf --ies benchmark-inputs/panel.ies --engines engines --out benchmark-run ${{ matrix.flags }}
+      - name: Check point count and record acceptance
+        env:
+          EXPECTED_POINTS: ${{ matrix.point_count }}
+        run: |
+          $result = Get-Content benchmark-run/benchmark.json -Raw | ConvertFrom-Json
+          $passed = @($result.point_checks | Where-Object pass).Count
+          $total = @($result.point_checks).Count
+          Write-Output "DIALux point acceptance: $passed/$total"
+          if ($total -ne [int]$env:EXPECTED_POINTS -or $passed -ne $total -or $result.status -ne 'pass') {
+            throw 'Locked benchmark did not pass for every expected point.'
+          }
       - name: Upload derived evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: spatial-core-garage
+          name: ${{ matrix.artifact }}
           path: |
             benchmark-run/scene.json
             benchmark-run/run.json

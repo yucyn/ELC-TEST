@@ -29,13 +29,13 @@ def validate(scene):
     require(all(np.isfinite(m["diffuse_reflectance"]) for m in scene["materials"]), "Non-finite reflectance")
     spaces = scene["spaces"]
     fixtures = scene["luminaires"]
-    require(len(spaces) == len(fixtures) == 1, "Worker supports one room and one fixture")
+    require(len(spaces) == 1 and fixtures, "Worker requires one room and at least one fixture")
     space = spaces[0]
     require(calc["space_id"] == space["id"], "Workplane space reference is invalid")
     require(not calc["daylight"] and calc["maintenance_factor"] == 1,
             "Worker requires electric light only and maintenance factor 1")
     ids = [*assets, *(r["id"] for r in scene["reviews"]), *(m["id"] for m in scene["materials"]),
-           space["id"], fixtures[0]["id"], calc["measurement_set_id"],
+           space["id"], *(fixture["id"] for fixture in fixtures), calc["measurement_set_id"],
            *(s["id"] for s in space["surfaces"]), *(p["id"] for p in calc["points"])]
     require(len(set(v.casefold() for v in ids)) == len(ids), "Duplicate scene ID")
     frame = scene["frame"]
@@ -48,14 +48,14 @@ def validate(scene):
             near(np.linalg.det(transform[:3, :3] / scale), 1) and
             near(transform @ [*frame["cad_origin_wcs"], 1], [0, 0, 0, 1]),
             "CAD transform must be a finite right-handed uniform-scale transform")
-    fixture = fixtures[0]
-    require(assets.get(fixture["ies_asset_id"], {}).get("role") == "photometry",
-            "Invalid IES asset reference")
-    w, x, y, z = fixture["orientation_wxyz"]
-    require(near(np.linalg.norm([w, x, y, z]), 1) and near([x, y], [0, 0]) and
-            near(fixture["optical_axis_world"], [0, 0, -1]) and fixture["output_multiplier"] == 1,
-            "Worker supports a downward fixture with yaw only and output multiplier 1")
-    for entity in [*space["surfaces"], *scene["materials"], fixture, calc]:
+    for fixture in fixtures:
+        require(assets.get(fixture["ies_asset_id"], {}).get("role") == "photometry",
+                "Invalid IES asset reference")
+        w, x, y, z = fixture["orientation_wxyz"]
+        require(near(np.linalg.norm([w, x, y, z]), 1) and near([x, y], [0, 0]) and
+                near(fixture["optical_axis_world"], [0, 0, -1]) and fixture["output_multiplier"] == 1,
+                "Worker supports downward fixtures with yaw only and output multiplier 1")
+    for entity in [*space["surfaces"], *scene["materials"], *fixtures, calc]:
         provenance = entity["provenance"]
         require(provenance["method"] != "ai_candidate" and
                 provenance["status"] == "accepted_for_benchmark" and
@@ -68,7 +68,7 @@ def validate(scene):
             all(kind in {"floor", "ceiling", "wall"} for kind in kinds), "One closed opaque room is required")
     all_vertices = np.array([v for face in surfaces for v in face["vertices_m"]])
     require(np.isfinite(all_vertices).all(), "Non-finite surface coordinate")
-    targets = [fixture["photometric_center_m"], *(p["position_m"] for p in calc["points"])]
+    targets = [*(fixture["photometric_center_m"] for fixture in fixtures), *(p["position_m"] for p in calc["points"])]
     require(np.isfinite(targets).all(), "Non-finite fixture or sensor")
     directed_edges = set()
     interior = np.mean(all_vertices, axis=0)

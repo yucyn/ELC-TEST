@@ -1,4 +1,4 @@
-"""Migrate, validate, run both engines, and gate the original DIALux benchmark."""
+"""Migrate, validate, run both engines, and gate a locked DIALux garage benchmark."""
 import argparse
 from dataclasses import replace
 import json
@@ -19,15 +19,17 @@ BENCHMARK = LAB / "benchmark"
 LOCKED = BENCHMARK / "locked"
 
 
-def run(cad, ies, engines, output):
+def run(cad, ies, engines, output, *, dual=False):
     require(not output.exists(), f"Output already exists: {output}")
-    profile_path = BENCHMARK / "garage-profile.json"
+    profile_path = BENCHMARK / ("garage-dual-profile.json" if dual else "garage-profile.json")
     profile = json.loads(profile_path.read_text(encoding="utf-8"))
-    legacy = LOCKED / "scene-v0.1.json"
-    reference = LOCKED / "dialux.csv"
+    locked_scene = (Path(__file__).with_name("garage-dual.scene.json") if dual
+                    else LOCKED / "scene-v0.1.json")
+    reference = LOCKED / ("dialux-dual.csv" if dual else "dialux.csv")
+    require(artifact("locked_scene", locked_scene).sha256 == profile["scene_sha256"], "Benchmark scene hash changed")
     reference_asset = artifact("dialux_reference", reference)
     require(reference_asset.sha256 == profile["reference_csv_sha256"], "DIALux reference hash changed")
-    scene = migrate(legacy, profile)
+    scene = json.loads(locked_scene.read_text(encoding="utf-8")) if dual else migrate(locked_scene, profile)
     validate(scene)
     cad_asset, ies_asset = artifact("cad", cad), artifact("ies", ies)
     require(cad_asset.sha256 == scene["assets"]["cad"]["sha256"], "CAD input hash changed")
@@ -53,12 +55,13 @@ def run(cad, ies, engines, output):
                                                   "error_type": type(error).__name__, "detail": str(error)})
             shutil.move(str(run_dir), output)
             raise
-        gate = evaluate(profile, legacy, reference, radiance.artifacts[0].path)
+        gate = evaluate(profile, locked_scene, reference, radiance.artifacts[0].path)
         gate["scene_1_0_sha256"] = request.scene.sha256
         write_json(run_dir / "benchmark.json", gate)
         write_json(run_dir / "run.json", {
             "run_id": request.run_id, "status": gate["status"], "scene_sha256": request.scene.sha256,
-            "legacy_scene_sha256": profile["scene_sha256"], "dialux_reference_sha256": reference_asset.sha256,
+            **({"locked_scene_sha256": profile["scene_sha256"]} if dual else
+               {"legacy_scene_sha256": profile["scene_sha256"]}), "dialux_reference_sha256": reference_asset.sha256,
             "dialux_source_dxf_sha256": profile["source_chart_sha256"],
             "benchmark_profile_sha256": artifact("profile", profile_path).sha256,
             "implementation_sha256": {
@@ -79,8 +82,9 @@ def main():
     parser = argparse.ArgumentParser()
     for option in ("cad", "ies", "engines", "out"):
         parser.add_argument(f"--{option}", required=True, type=Path)
+    parser.add_argument("--dual", action="store_true", help="Run the locked two-luminaire benchmark")
     args = parser.parse_args()
-    result = run(*(getattr(args, key).resolve() for key in ("cad", "ies", "engines", "out")))
+    result = run(*(getattr(args, key).resolve() for key in ("cad", "ies", "engines", "out")), dual=args.dual)
     print(json.dumps({k: result[k] for k in ("status", "bias_lux", "aggregate_checks")}, indent=2))
     return 0 if result["status"] == "pass" else 1
 

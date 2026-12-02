@@ -18,7 +18,9 @@ def evaluate(profile, scene_path, reference_path, result_path):
         raise ValueError("Benchmark and comparison alignment tolerances disagree")
     scene = json.loads(scene_path.read_text(encoding="utf-8"))
     points = scene["calculation"]["points"]
-    planned = {point["id"]: point for point in points}
+    coordinate_key = "position_m" if scene["schema_version"] == "1.0" else "xyz_m"
+    planned = {point["id"]: {"xyz_m": point[coordinate_key], "normal": point["normal"]}
+               for point in points}
     if len(points) != profile["point_count"] or len(planned) != len(points):
         raise ValueError("Benchmark point count or IDs are invalid")
     reference = read_values(reference_path, planned)
